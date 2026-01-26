@@ -1,67 +1,78 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, GraduationCap, Lock, User, ArrowLeft } from 'lucide-react';
+import { GraduationCap, QrCode } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { useAuth, UserRole } from '@/contexts/AuthContext';
+import { useAuth } from '@/contexts/AuthContext';
+import { toast } from '@/hooks/use-toast';
+
+// Super Admin credentials
+const SUPER_ADMIN_CREDENTIALS = {
+  pin: 'BHANU-00',
+  password: 'qwe123mnb890',
+};
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
   const { setUserRole } = useAuth();
+  const [activeTab, setActiveTab] = useState<'pin' | 'qr'>('pin');
   const [pin, setPin] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    
+
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Navigate to OTP verification
-    navigate('/otp-verify', { state: { pin } });
+    await new Promise(resolve => setTimeout(resolve, 800));
+
+    // Check for super admin credentials
+    if (pin.toUpperCase() === SUPER_ADMIN_CREDENTIALS.pin && password === SUPER_ADMIN_CREDENTIALS.password) {
+      setUserRole('super_admin');
+      toast({
+        title: "Welcome, Super Admin",
+        description: "You now have full system access.",
+      });
+      navigate('/dashboard');
+    } else if (pin && password) {
+      // Demo login for other roles based on PIN prefix
+      if (pin.toUpperCase().startsWith('FAC')) {
+        setUserRole('faculty');
+        navigate('/dashboard');
+      } else if (pin.toUpperCase().startsWith('STU') || pin.match(/^\d/)) {
+        setUserRole('student');
+        navigate('/dashboard');
+      } else if (pin.toUpperCase().startsWith('HOD')) {
+        setUserRole('hod');
+        navigate('/dashboard');
+      } else if (pin.toUpperCase().startsWith('PRI')) {
+        setUserRole('principal');
+        navigate('/dashboard');
+      } else {
+        toast({
+          title: "Invalid Credentials",
+          description: "Please check your PIN and password.",
+          variant: "destructive",
+        });
+      }
+    } else {
+      toast({
+        title: "Missing Information",
+        description: "Please enter both PIN and password.",
+        variant: "destructive",
+      });
+    }
+
     setIsLoading(false);
   };
 
-  const handleDemoLogin = (role: UserRole) => {
-    setUserRole(role);
-    navigate('/dashboard');
-  };
-
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
-      {/* Animated background */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 grid-pattern opacity-30" />
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
-          animate={{
-            x: [0, 50, 0],
-            y: [0, 30, 0],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl"
-          animate={{
-            x: [0, -50, 0],
-            y: [0, -30, 0],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-      </div>
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950">
+      {/* Gradient orbs */}
+      <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px]" />
+      <div className="absolute bottom-1/3 right-1/3 w-96 h-96 bg-pink-600/10 rounded-full blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-md px-4">
         <motion.div
@@ -69,123 +80,91 @@ export const Login: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Back button */}
-          <Button
-            variant="ghost"
-            className="mb-6 gap-2"
-            onClick={() => navigate('/')}
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Portal
-          </Button>
-
-          <GlassCard className="p-8">
+          {/* Login Card */}
+          <div className="bg-slate-800/40 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-8">
             {/* Logo */}
-            <div className="text-center mb-8">
-              <motion.div
-                className="w-20 h-20 mx-auto rounded-2xl gradient-primary flex items-center justify-center mb-4"
-                whileHover={{ scale: 1.05, rotate: 5 }}
-              >
-                <GraduationCap className="w-10 h-10 text-white" />
-              </motion.div>
-              <h1 className="text-2xl font-bold">
-                <span className="text-gradient">Face</span>
-                <span>ID</span>
-              </h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Intelligent Attendance System
-              </p>
+            <div className="flex items-center justify-center gap-3 mb-8">
+              <div className="w-12 h-12 rounded-xl bg-slate-700 border border-slate-600 flex items-center justify-center">
+                <GraduationCap className="w-7 h-7 text-primary" />
+              </div>
+              <span className="text-2xl font-bold text-white">Mira Attendance</span>
             </div>
 
-            {/* Login Form */}
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div className="space-y-2">
-                <label className="text-sm font-medium">PIN / Roll Number</label>
-                <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            {/* Tabs */}
+            <div className="flex bg-slate-700/50 rounded-xl p-1 mb-6">
+              <button
+                onClick={() => setActiveTab('pin')}
+                className={`flex-1 py-3 px-4 rounded-lg font-medium text-sm transition-all ${
+                  activeTab === 'pin'
+                    ? 'bg-primary text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                PIN & Password
+              </button>
+              <button
+                onClick={() => setActiveTab('qr')}
+                className={`flex-1 py-3 px-4 rounded-lg font-medium text-sm transition-all ${
+                  activeTab === 'qr'
+                    ? 'bg-primary text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                QR Code
+              </button>
+            </div>
+
+            {activeTab === 'pin' ? (
+              <form onSubmit={handleLogin} className="space-y-5">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-slate-300">PIN</label>
                   <Input
                     type="text"
-                    placeholder="Enter your PIN"
+                    placeholder="e.g., FAC-01"
                     value={pin}
                     onChange={(e) => setPin(e.target.value.toUpperCase())}
-                    className="pl-10 h-12"
+                    className="h-12 bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-500 focus:border-primary"
                     required
                   />
                 </div>
-              </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Password</label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-slate-300">Password</label>
                   <Input
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="Enter your password"
+                    type="password"
+                    placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="pl-10 pr-10 h-12"
+                    className="h-12 bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-500 focus:border-primary"
                     required
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  >
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                  </button>
                 </div>
-              </div>
 
-              <div className="flex items-center justify-between text-sm">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" className="rounded border-border" />
-                  <span className="text-muted-foreground">Remember me</span>
-                </label>
-                <a href="#" className="text-primary hover:underline">
-                  Forgot password?
-                </a>
+                <Button
+                  type="submit"
+                  className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-semibold rounded-xl"
+                  disabled={isLoading}
+                >
+                  {isLoading ? (
+                    <motion.div
+                      className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                    />
+                  ) : (
+                    'Sign In'
+                  )}
+                </Button>
+              </form>
+            ) : (
+              <div className="text-center py-12">
+                <div className="w-32 h-32 mx-auto rounded-2xl bg-slate-700/50 border border-slate-600 flex items-center justify-center mb-4">
+                  <QrCode className="w-16 h-16 text-slate-400" />
+                </div>
+                <p className="text-slate-400">Scan QR code from your registered device</p>
               </div>
-
-              <Button
-                type="submit"
-                className="w-full h-12 gradient-primary text-white font-semibold"
-                disabled={isLoading}
-              >
-                {isLoading ? (
-                  <motion.div
-                    className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                  />
-                ) : (
-                  'Sign In'
-                )}
-              </Button>
-            </form>
-
-            {/* Demo Login Section */}
-            <div className="mt-8 pt-6 border-t border-border">
-              <p className="text-sm text-muted-foreground text-center mb-4">
-                Demo Quick Access
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {[
-                  { role: 'super_admin' as UserRole, label: 'Super Admin', color: 'bg-rose-500/10 text-rose-500 hover:bg-rose-500/20' },
-                  { role: 'principal' as UserRole, label: 'Principal', color: 'bg-purple-500/10 text-purple-500 hover:bg-purple-500/20' },
-                  { role: 'faculty' as UserRole, label: 'Faculty', color: 'bg-blue-500/10 text-blue-500 hover:bg-blue-500/20' },
-                  { role: 'student' as UserRole, label: 'Student', color: 'bg-green-500/10 text-green-500 hover:bg-green-500/20' },
-                ].map((item) => (
-                  <button
-                    key={item.role}
-                    onClick={() => handleDemoLogin(item.role)}
-                    className={`p-3 rounded-lg text-sm font-medium transition-colors ${item.color}`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </GlassCard>
+            )}
+          </div>
         </motion.div>
       </div>
     </div>

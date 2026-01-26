@@ -1,9 +1,7 @@
 import React from 'react';
-import { Menu, Bell, Search } from 'lucide-react';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { Menu, Sun, Moon } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { Input } from '@/components/ui/input';
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -11,62 +9,45 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   const { user } = useAuth();
-  const { theme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
+
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map((n) => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
+  };
 
   return (
-    <header className={`h-16 border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-30 ${
-      theme === 'hacker' ? 'border-green-500/30' : ''
-    }`}>
-      <div className="h-full px-4 flex items-center justify-between gap-4">
-        {/* Left section */}
+    <header className="sticky top-0 z-30 bg-slate-900/80 backdrop-blur-xl border-b border-slate-800">
+      <div className="flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-4">
           <button
             onClick={onMenuClick}
-            className="p-2 rounded-lg hover:bg-muted transition-colors lg:hidden"
+            className="lg:hidden p-2 rounded-lg hover:bg-slate-800 text-slate-400"
           >
-            <Menu className="w-5 h-5" />
+            <Menu className="w-6 h-6" />
           </button>
-
-          {/* Search (hidden on mobile) */}
-          <div className="hidden md:block relative w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder={theme === 'hacker' ? '$ search...' : 'Search...'}
-              className={`pl-9 h-9 ${theme === 'hacker' ? 'font-mono text-sm' : ''}`}
-            />
+          <div>
+            <h1 className="text-xl font-bold text-white">
+              Welcome, {user?.name?.split(' ')[0] || 'User'}!
+            </h1>
+            <p className="text-sm text-slate-500">Let's manage attendance efficiently.</p>
           </div>
         </div>
 
-        {/* Right section */}
         <div className="flex items-center gap-3">
-          <ThemeToggle />
-
-          {/* Notifications */}
-          <button className="relative p-2 rounded-lg hover:bg-muted transition-colors">
-            <Bell className="w-5 h-5" />
-            <span className="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full" />
+          <button
+            onClick={toggleTheme}
+            className="p-2.5 rounded-xl hover:bg-slate-800 text-slate-400 transition-colors"
+          >
+            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
           </button>
 
-          {/* User avatar (desktop) */}
-          <div className={`hidden md:flex items-center gap-3 pl-3 border-l border-border ${
-            theme === 'hacker' ? 'border-green-500/30' : ''
-          }`}>
-            <div className="text-right">
-              <p className={`text-sm font-medium ${theme === 'hacker' ? 'font-mono' : ''}`}>
-                {user?.name}
-              </p>
-              <p className="text-xs text-muted-foreground capitalize">
-                {user?.role.replace('_', ' ')}
-              </p>
-            </div>
-            <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm ${
-              theme === 'hacker' 
-                ? 'bg-green-500/30 border border-green-500 text-green-500' 
-                : 'bg-gradient-to-br from-primary to-accent'
-            }`}>
-              {user?.name.charAt(0)}
-            </div>
+          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center text-white font-bold">
+            {user?.name ? getInitials(user.name) : 'U'}
           </div>
         </div>
       </div>

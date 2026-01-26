@@ -10,6 +10,9 @@ import Index from "./pages/Index";
 import { Login } from "./pages/Login";
 import { OTPVerify } from "./pages/OTPVerify";
 import { Dashboard } from "./pages/Dashboard";
+import { Reports } from "./pages/Reports";
+import { MarkAttendance } from "./pages/MarkAttendance";
+import { ManageUsers } from "./pages/ManageUsers";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -37,13 +40,17 @@ const AppRoutes = () => {
       />
       <Route path="/otp-verify" element={<OTPVerify />} />
       <Route 
-        path="/dashboard/*" 
+        path="/dashboard" 
         element={
           <ProtectedRoute>
             <Dashboard />
           </ProtectedRoute>
-        } 
-      />
+        }
+      >
+        <Route path="reports" element={<Reports />} />
+        <Route path="attendance" element={<MarkAttendance />} />
+        <Route path="users" element={<ManageUsers />} />
+      </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

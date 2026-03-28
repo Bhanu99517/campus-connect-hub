@@ -6,11 +6,10 @@ import { Type } from '@google/genai';
 
 // --- MOCK STORAGE SERVICE ---
 class MockStorage {
-    private store: Map<string, any> = new Map();
-    constructor() { console.log("MockStorage initialized."); }
-    setItem<T>(key: string, value: T): void { this.store.set(key, JSON.stringify(value)); }
+    constructor() { console.log("MockStorage initialized with localStorage."); }
+    setItem<T>(key: string, value: T): void { localStorage.setItem(key, JSON.stringify(value)); }
     getItem<T>(key: string): T | null {
-        const item = this.store.get(key);
+        const item = localStorage.getItem(key);
         return item ? JSON.parse(item) as T : null;
     }
 }

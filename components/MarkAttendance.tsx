@@ -153,7 +153,7 @@ export default function MarkAttendance() {
         />
         {student && (
           <div className="mt-4">
-            <img src={student.imageUrl || null} alt={student.name} className="w-32 h-32 rounded object-cover" />
+            <img src={student.imageUrl || undefined} alt={student.name} className="w-32 h-32 rounded object-cover" />
             <h3 className="text-lg font-bold mt-2">{student.name}</h3>
             <video ref={videoRef} autoPlay playsInline className="w-full rounded mt-4" />
             <canvas ref={canvasRef} className="hidden" />

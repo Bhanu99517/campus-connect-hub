@@ -245,7 +245,7 @@ const ManageCollegesPage: React.FC = () => {
                                             <img 
                                                 key={principal.id}
                                                 className="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-slate-800"
-                                                src={principal.imageUrl || null}
+                                                src={principal.imageUrl || undefined}
                                                 alt={principal.name}
                                                 title={principal.name}
                                             />
@@ -343,7 +343,7 @@ const ManageCollegesPage: React.FC = () => {
                                 return (
                                     <div key={user.id} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
                                         <div className="flex items-center gap-3">
-                                            <img src={user.imageUrl || null} className="w-10 h-10 rounded-full object-cover" alt="" />
+                                            <img src={user.imageUrl || undefined} className="w-10 h-10 rounded-full object-cover" alt="" />
                                             <div>
                                                 <p className="text-sm font-bold text-slate-900 dark:text-white">{user.name}</p>
                                                 <div className="flex items-center gap-2">

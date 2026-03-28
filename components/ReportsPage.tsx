@@ -44,7 +44,7 @@ const FacultyList: React.FC<{ users: User[], attendanceMap: Map<string, Attendan
             return (
                  <li key={record?.id || faculty.id} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
                     <div className="flex items-center space-x-4">
-                        <img src={faculty.imageUrl || null} alt={faculty.name} className="h-11 w-11 rounded-full object-cover" />
+                        <img src={faculty.imageUrl || undefined} alt={faculty.name} className="h-11 w-11 rounded-full object-cover" />
                         <div>
                             <p className="font-semibold">{faculty.name}</p>
                             <p className="text-sm text-slate-500 dark:text-slate-400 font-mono">{faculty.pin}</p>
@@ -89,7 +89,7 @@ const AttendanceLogView: React.FC<{ records: AttendanceRecord[] }> = ({ records 
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">{new Date(record.date).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' })}</td>
                         <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center">
-                                <img className="h-10 w-10 rounded-full object-cover" src={record.userAvatar || null} alt="" />
+                                <img className="h-10 w-10 rounded-full object-cover" src={record.userAvatar || undefined} alt="" />
                                 <div className="ml-4">
                                     <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{record.userName}</div>
                                     <div className="text-sm text-slate-500 dark:text-slate-400 font-mono">{record.userPin}</div>

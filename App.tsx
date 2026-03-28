@@ -234,7 +234,7 @@ const Header: React.FC = () => {
                         onClick={() => navigate('/settings')}
                         className="flex items-center space-x-2 hover:bg-slate-100 dark:hover:bg-slate-800 p-1 rounded-xl transition-all active:scale-95 mb-2"
                     >
-                        <img className="h-8 w-8 sm:h-11 sm:w-11 rounded-full object-cover ring-2 ring-offset-2 ring-offset-slate-100 dark:ring-offset-slate-900 ring-primary-500" src={user?.imageUrl || null} alt="User avatar" />
+                        <img className="h-8 w-8 sm:h-11 sm:w-11 rounded-full object-cover ring-2 ring-offset-2 ring-offset-slate-100 dark:ring-offset-slate-900 ring-primary-500" src={user?.imageUrl || undefined} alt="User avatar" />
                         <div className="text-left hidden sm:block">
                             <p className="text-sm font-semibold text-slate-900 dark:text-white">{user?.name}</p>
                             <p className="text-xs text-slate-500 dark:text-slate-400">{user?.role}</p>

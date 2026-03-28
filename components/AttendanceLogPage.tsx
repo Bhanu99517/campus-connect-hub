@@ -485,7 +485,7 @@ const AttendanceLogPage: React.FC<{ user: User; refreshDashboardStats: () => Pro
                          <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg">
                             <h4 className="text-lg font-bold mb-4">Verification Profile</h4>
                             <div className="flex items-center space-x-4">
-                                <img src={userToVerify?.imageUrl || null} alt={userToVerify?.name} className="h-16 w-16 rounded-full object-cover ring-2 ring-primary-500 ring-offset-2 dark:ring-offset-slate-800" />
+                                <img src={userToVerify?.imageUrl || undefined} alt={userToVerify?.name} className="h-16 w-16 rounded-full object-cover ring-2 ring-primary-500 ring-offset-2 dark:ring-offset-slate-800" />
                                 <div><p className="text-xl font-bold">{userToVerify?.name}</p><p className="text-sm text-slate-500 font-mono">{userToVerify?.pin}</p></div>
                             </div>
                             <div className="border-t border-slate-200 dark:border-slate-700 mt-4 pt-4 space-y-2 text-sm">
@@ -545,7 +545,7 @@ const AttendanceLogPage: React.FC<{ user: User; refreshDashboardStats: () => Pro
             <div className="mt-8 min-h-[3rem]">
                 {userToVerify && !referenceImageError && (
                     <div className="flex items-center justify-center gap-4 animate-fade-in bg-slate-50 dark:bg-slate-900/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <img src={userToVerify.imageUrl || null} className="w-12 h-12 rounded-full object-cover" alt="" />
+                        <img src={userToVerify.imageUrl || undefined} className="w-12 h-12 rounded-full object-cover" alt="" />
                         <div className="text-left">
                             <p className="text-lg font-bold text-slate-900 dark:text-white leading-tight">{userToVerify.name}</p>
                             <p className="text-xs font-bold text-primary-500 uppercase tracking-widest">{userToVerify.role} • {userToVerify.branch}</p>
@@ -579,9 +579,9 @@ const AttendanceLogPage: React.FC<{ user: User; refreshDashboardStats: () => Pro
                         cameraStatus !== 'failed' ? (
                             capturedImage ? (
                                 <div className="flex items-center gap-4 animate-fade-in">
-                                    <img src={capturedImage || null} alt="Captured" className="w-40 h-40 rounded-full object-cover shadow-lg border-2 border-primary-500" />
+                                    <img src={capturedImage || undefined} alt="Captured" className="w-40 h-40 rounded-full object-cover shadow-lg border-2 border-primary-500" />
                                     <Icons.send className="w-8 h-8 text-slate-400" />
-                                    <img src={userToVerify?.referenceImageUrl || userToVerify?.imageUrl || null} alt="Reference" className="w-40 h-40 rounded-full object-cover shadow-lg border-2 border-slate-500" />
+                                    <img src={userToVerify?.referenceImageUrl || userToVerify?.imageUrl || undefined} alt="Reference" className="w-40 h-40 rounded-full object-cover shadow-lg border-2 border-slate-500" />
                                 </div>
                             ) : (
                                 <div className="relative w-80 h-80 rounded-full overflow-hidden shadow-2xl border-4 border-slate-300 dark:border-slate-700">

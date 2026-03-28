@@ -365,7 +365,7 @@ const UserFormModal: React.FC<{
                             <div>
                                 <label className="block text-sm font-medium">Profile Image</label>
                                 <div className="mt-1 flex items-center gap-4">
-                                    <img src={previewSrc || null} alt="Avatar" className="w-12 h-12 rounded-full object-cover bg-slate-100" />
+                                    <img src={previewSrc || undefined} alt="Avatar" className="w-12 h-12 rounded-full object-cover bg-slate-100" />
                                     <input type="file" accept="image/*" onChange={handleImageChange} className="text-[10px] sm:text-xs file:mr-2 sm:file:mr-4 file:py-1 file:px-2 sm:file:px-3 file:rounded-full file:border-0 file:bg-primary-50 file:text-primary-700" />
                                 </div>
                             </div>
@@ -373,7 +373,7 @@ const UserFormModal: React.FC<{
                                 <div>
                                     <label className="block text-sm font-medium">AI Reference Photo</label>
                                     <div className="mt-1 flex items-center gap-4">
-                                        {formData.referenceImageUrl && <img src={formData.referenceImageUrl || null} alt="Ref" className="w-12 h-12 rounded-full object-cover bg-slate-100" />}
+                                        {formData.referenceImageUrl && <img src={formData.referenceImageUrl || undefined} alt="Ref" className="w-12 h-12 rounded-full object-cover bg-slate-100" />}
                                         <input type="file" accept="image/*" onChange={handleReferenceImageChange} className="text-[10px] sm:text-xs file:mr-2 sm:file:mr-4 file:py-1 file:px-2 sm:file:px-3 file:rounded-full file:border-0 file:bg-accent-50 file:text-accent-700" />
                                     </div>
                                 </div>
@@ -705,7 +705,7 @@ const UserDetailModal: React.FC<{
             <div className="space-y-6 max-h-[80vh] overflow-y-auto pr-2">
                 {/* Header Profile Section */}
                 <div className="flex flex-col sm:flex-row items-center gap-6 p-6 bg-gradient-to-br from-primary-500/10 to-indigo-500/10 rounded-3xl border border-primary-500/20">
-                    <img src={user.imageUrl || createAvatar(user.name) || null} alt={user.name} className="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl object-cover ring-4 ring-white dark:ring-slate-800 shadow-2xl" />
+                    <img src={user.imageUrl || createAvatar(user.name) || undefined} alt={user.name} className="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl object-cover ring-4 ring-white dark:ring-slate-800 shadow-2xl" />
                     <div className="text-center sm:text-left flex-1 min-w-0">
                         <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white truncate">{user.name}</h3>
                         <div className="flex flex-wrap justify-center sm:justify-start gap-2 mt-2">
@@ -1123,7 +1123,7 @@ const ManageUsersPage: React.FC<{ user: User | null }> = ({ user: authenticatedU
                                 className="flex items-center justify-between p-3 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-primary-500/50 hover:shadow-md transition-all cursor-pointer group min-w-0"
                             >
                                 <div className="flex items-center gap-4 min-w-0 flex-1">
-                                    <img className="h-12 w-12 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-700 group-hover:ring-primary-500/30 transition-all shrink-0" src={user.imageUrl || createAvatar(user.name) || null} alt={user.name} />
+                                    <img className="h-12 w-12 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-700 group-hover:ring-primary-500/30 transition-all shrink-0" src={user.imageUrl || createAvatar(user.name) || undefined} alt={user.name} />
                                     <div className="min-w-0 flex-1">
                                         <div className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">{user.name}</div>
                                         <div className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 truncate">{user.pin}</div>
@@ -1245,7 +1245,7 @@ const UserTable: React.FC<{
                     className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-primary-500/50 hover:shadow-md transition-all cursor-pointer group min-w-0"
                 >
                     <div className="flex items-center gap-4 min-w-0 flex-1">
-                        <img className="h-12 w-12 rounded-full object-cover ring-2 ring-white dark:ring-slate-800 group-hover:ring-primary-500/30 transition-all shrink-0" src={user.imageUrl || createAvatar(user.name) || null} alt={user.name} />
+                        <img className="h-12 w-12 rounded-full object-cover ring-2 ring-white dark:ring-slate-800 group-hover:ring-primary-500/30 transition-all shrink-0" src={user.imageUrl || createAvatar(user.name) || undefined} alt={user.name} />
                         <div className="min-w-0 flex-1">
                             <div className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">{user.name}</div>
                             <div className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 truncate">{user.pin}</div>

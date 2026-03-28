@@ -202,7 +202,7 @@ const LandingPage: React.FC<{ onLogin: () => void; onPrivacy: () => void }> = ({
                             <div className="mt-10 p-8 bg-primary-50 dark:bg-primary-950/20 border border-primary-200 dark:border-primary-500/30 rounded-3xl animate-scale-in">
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                                     <div className="flex items-center gap-4">
-                                        <img src={lookupResult.student.imageUrl || null} className="w-16 h-16 rounded-full ring-4 ring-white dark:ring-slate-800 shadow-lg" alt="" />
+                                        <img src={lookupResult.student.imageUrl || undefined} className="w-16 h-16 rounded-full ring-4 ring-white dark:ring-slate-800 shadow-lg" alt="" />
                                         <div>
                                             <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase">{lookupResult.student.name}</h3>
                                             <p className="text-primary-600 dark:text-primary-400 font-bold font-mono">{lookupResult.student.pin}</p>

@@ -97,7 +97,7 @@ const TimetablesPage: React.FC<{ user: User }> = ({ user }) => {
                             {isAdmin && <button onClick={() => setUploadModalOpen(true)} className="font-semibold text-sm py-2 px-4 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">Update</button>}
                         </div>
                         <div className="mt-6 border-2 border-dashed dark:border-slate-700 rounded-xl p-4 cursor-pointer hover:border-primary-500 transition-colors" onClick={() => setViewerModalOpen(true)}>
-                            <img src={timetable.url || null} alt={`Timetable for ${branch} Year ${year}`} className="w-full rounded-lg" />
+                            <img src={timetable.url || undefined} alt={`Timetable for ${branch} Year ${year}`} className="w-full rounded-lg" />
                         </div>
                      </div>
                  ) : (
@@ -109,7 +109,7 @@ const TimetablesPage: React.FC<{ user: User }> = ({ user }) => {
             </div>
 
             <Modal isOpen={isViewerModalOpen} onClose={() => setViewerModalOpen(false)} title={`Timetable: ${branch} - Year ${year}`}>
-                <img src={timetable?.url || null} alt={`Timetable for ${branch} Year ${year}`} className="w-full rounded-lg" />
+                <img src={timetable?.url || undefined} alt={`Timetable for ${branch} Year ${year}`} className="w-full rounded-lg" />
             </Modal>
 
             <Modal isOpen={isUploadModalOpen} onClose={() => setUploadModalOpen(false)} title="Upload New Timetable">

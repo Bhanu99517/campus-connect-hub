@@ -1,4 +1,4 @@
-# 🎓 Mira Attendance
+# 🎓 Mira Attendance 
 
 > **v4.1.3** — AI-powered attendance management web app built with React, TypeScript, and Vite, deployed on Vercel.
 
